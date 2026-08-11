@@ -1,0 +1,26 @@
+# Publishes a release to Maven Central on every push to main that changes build sources.
+# Uses maven-release-plugin (prepare + perform) via the shared Wilddiary/workflows release job.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pom.xml'
+      - '**/pom.xml'
+      - '**/src/**'
+      - 'checkstyle.xml'
+      - 'spotbugs-exclude.xml'
+      - '.owasp-suppressions.xml'
+
+jobs:
+  call-workflow-release:
+    uses: Wilddiary/workflows/.github/workflows/maven-release.yml@main
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASS_PHRASE: ${{ secrets.GPG_PASS_PHRASE }}
+      DEPLOY_PRIVATE_KEY: ${{ secrets.DEPLOY_PRIVATE_KEY }}
+      CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+      CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
+      NVD_API_KEY: ${{ secrets.NVD_API_KEY }}

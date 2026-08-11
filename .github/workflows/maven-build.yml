@@ -1,0 +1,23 @@
+# Fast CI: no OWASP/NVD on every run (see maven-dependency-check.yml for full scan).
+# The reusable Wilddiary/workflows build runs mvn with -Ddependency-check.skip=true
+# (no NVD download on PR/push). Full OWASP+NVD runs in maven-dependency-check.yml with NVD_API_KEY.
+
+name: Build
+
+on:
+  push:
+    branches-ignore:
+      - main
+  pull_request:
+    branches: [main]
+    paths:
+      - 'pom.xml'
+      - '**/pom.xml'
+      - '**/src/**'
+      - 'checkstyle.xml'
+      - 'spotbugs-exclude.xml'
+      - '.owasp-suppressions.xml'
+
+jobs:
+  call-workflow-build:
+    uses: Wilddiary/workflows/.github/workflows/maven-build.yml@main

@@ -24,7 +24,7 @@ Add the portal credentials to `~/.m2/settings.xml`:
 <settings>
   <servers>
     <server>
-      <id>central-portal</id>
+      <id>central</id>
       <username>YOUR_PORTAL_USERNAME</username>
       <password>YOUR_PORTAL_TOKEN</password>
     </server>
@@ -84,11 +84,11 @@ git commit -am "Release 0.1.0"
 ### 3. Build and verify
 
 ```bash
-mvn -B -ntp -Pci clean verify
+./mvnw -B -ntp -Ddependency-check.skip=false clean verify
 ```
 
-This runs Spotless, Checkstyle, SpotBugs, OWASP dependency-check, unit
-tests, and integration tests. All must pass.
+This runs Spotless, Checkstyle, SpotBugs, OWASP dependency-check (when not
+skipped), unit tests, and integration tests. All must pass.
 
 ### 4. Deploy to Sonatype Central Portal
 
@@ -134,26 +134,62 @@ open https://central.sonatype.com/artifact/com.wilddiary.hrbac/hrbac-parent/0.1.
 curl -s "https://repo1.maven.org/maven2/com/wilddiary/hrbac/hrbac-parent/0.1.0/" | head
 ```
 
-## GitHub Actions release workflow
+## GitHub Actions workflows
 
-`.github/workflows/release.yml` automates the publish step. It triggers on:
-- GitHub Release published (manual, via the Releases UI)
-- `workflow_dispatch` with a `release-version` input
+This project uses the shared [Wilddiary/workflows](https://github.com/Wilddiary/workflows)
+reusable workflows, matching [spring-base-starter](https://github.com/Wilddiary/spring-base-starter).
 
-Required repository secrets (Settings → Secrets and variables → Actions):
+| Workflow | File | When it runs |
+|---|---|---|
+| **Build** | `.github/workflows/maven-build.yml` | PRs and non-`main` pushes (fast verify, OWASP skipped) |
+| **Release** | `.github/workflows/maven-release.yml` | Push to `main` when `pom.xml` or `**/src/**` changes |
+| **Dependency check** | `.github/workflows/maven-dependency-check.yml` | Weekly (Monday 06:00 UTC) and manual dispatch |
+| **CodeQL** | `.github/workflows/codeql.yml` | Push/PR to `main`, weekly schedule |
+
+### Automated release (recommended)
+
+On every qualifying push to `main`, the **Release** workflow runs:
+
+```text
+mvn release:clean release:prepare release:perform
+```
+
+This will:
+
+1. Strip `-SNAPSHOT` from the current version (e.g. `0.1.0-SNAPSHOT` → `0.1.0`)
+2. Create a signed Git tag (e.g. `v0.1.0`)
+3. Deploy signed artifacts to Maven Central via the Central Portal
+4. Bump to the next snapshot (e.g. `0.1.1-SNAPSHOT`) and push back to `main`
+
+### Required repository secrets
+
+Configure at **Settings → Secrets and variables → Actions** on
+`Wilddiary/hrbac`:
 
 | Secret | Purpose |
 |---|---|
-| `CENTRAL_PORTAL_TOKEN` | Sonatype Central Portal username |
-| `CENTRAL_PORTAL_TOKEN_PASSWORD` | Sonatype Central Portal token |
-| `GPG_PRIVATE_KEY` | ASCII-armored GPG private key |
-| `GPG_PASSPHRASE` | Passphrase for the GPG key |
+| `GPG_PRIVATE_KEY` | ASCII-armored GPG private key for signing artifacts |
+| `GPG_PASS_PHRASE` | Passphrase for the GPG key |
+| `DEPLOY_PRIVATE_KEY` | SSH private key with write access to push release commits/tags |
+| `CENTRAL_USERNAME` | Sonatype Central Portal username |
+| `CENTRAL_TOKEN` | Sonatype Central Portal token |
+| `NVD_API_KEY` | NVD API key for OWASP dependency-check (weekly scan) |
 
-The workflow:
-1. Checks out the repo
-2. Imports the GPG key
-3. Sets the release version (if `workflow_dispatch`)
-4. Runs `mvn -Prelease clean deploy -DskipTests`
+The release workflow imports the GPG key, configures Maven Central
+credentials (`server-id: central`), and uses `DEPLOY_PRIVATE_KEY` to push
+the version-bump commits and tags created by `maven-release-plugin`.
+
+### Manual release (local)
+
+You can still release locally without CI:
+
+```bash
+./mvnw -B -ntp release:clean release:prepare release:perform \
+  -Ddependency-check.skip=true
+```
+
+Requires `~/.m2/settings.xml` with a `central` server entry and a GPG key
+configured locally.
 
 ## Rollback
 
@@ -164,10 +200,11 @@ version with the fix.
 
 ## Notes
 
-- The `release` profile is **not** active by default. Always pass
-  `-Prelease` when deploying.
-- The `ci` profile runs OWASP dependency-check; it is active in CI but
-  not in local builds unless `-Pci` is passed.
+- The `release` profile is activated by `maven-release-plugin` during
+  `release:perform`. For manual deploys, pass `-Prelease`.
+- OWASP dependency-check is **skipped by default** (`dependency-check.skip=true`).
+  Run `./mvnw verify -Ddependency-check.skip=false` locally, or use the weekly
+  **Dependency check** workflow in GitHub Actions.
 - Snapshot deployments (`0.x.0-SNAPSHOT`) go to
   `https://central.sonatype.com/repository/maven-snapshots/` and do not
   require GPG signing.

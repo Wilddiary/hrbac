@@ -16,7 +16,7 @@
     parent roles transitively; permission resolution is pluggable; caching,
     metrics, and audit are SPI-based.
   </description>
-  <url>https://github.com/wilddiary/hrbac</url>
+  <url>https://github.com/Wilddiary/hrbac</url>
   <inceptionYear>2026</inceptionYear>
 
   <licenses>
@@ -31,19 +31,20 @@
     <developer>
       <name>Wild Diary</name>
       <organization>Wild Diary</organization>
-      <organizationUrl>https://github.com/wilddiary</organizationUrl>
+      <organizationUrl>https://github.com/Wilddiary</organizationUrl>
     </developer>
   </developers>
 
   <scm>
-    <connection>scm:git:git@github.com:wilddiary/hrbac.git</connection>
-    <developerConnection>scm:git:git@github.com:wilddiary/hrbac.git</developerConnection>
-    <url>https://github.com/wilddiary/hrbac</url>
+    <connection>scm:git:git@github.com:Wilddiary/hrbac.git</connection>
+    <developerConnection>scm:git:git@github.com:Wilddiary/hrbac.git</developerConnection>
+    <url>https://github.com/Wilddiary/hrbac</url>
+    <tag>HEAD</tag>
   </scm>
 
   <issueManagement>
     <system>GitHub</system>
-    <url>https://github.com/wilddiary/hrbac/issues</url>
+    <url>https://github.com/Wilddiary/hrbac/issues</url>
   </issueManagement>
 
   <properties>
@@ -72,14 +73,18 @@
     <maven.source.plugin.version>3.3.1</maven.source.plugin.version>
     <maven.javadoc.plugin.version>3.10.0</maven.javadoc.plugin.version>
     <maven.enforcer.plugin.version>3.5.0</maven.enforcer.plugin.version>
-    <spotless.plugin.version>2.43.0</spotless.plugin.version>
+    <spotless.plugin.version>2.46.1</spotless.plugin.version>
     <checkstyle.plugin.version>3.5.0</checkstyle.plugin.version>
     <checkstyle.version>10.17.6</checkstyle.version>
-    <spotbugs.plugin.version>4.8.6.4</spotbugs.plugin.version>
-    <spotbugs.version>4.8.6</spotbugs.version>
+    <spotbugs.plugin.version>4.9.8.0</spotbugs.plugin.version>
+    <spotbugs.version>4.9.8</spotbugs.version>
     <owasp.dependency.check.plugin.version>10.0.4</owasp.dependency.check.plugin.version>
     <central.publishing.plugin.version>0.6.0</central.publishing.plugin.version>
     <gpg.plugin.version>3.2.5</gpg.plugin.version>
+    <maven.release.plugin.version>3.3.1</maven.release.plugin.version>
+
+    <dependency-check.skip>true</dependency-check.skip>
+    <dependency-check.dataDirectory>${user.home}/.m2/dependency-check-data</dependency-check.dataDirectory>
   </properties>
 
   <modules>
@@ -269,7 +274,7 @@
           <configuration>
             <java>
               <googleJavaFormat>
-                <version>1.22.0</version>
+                <version>1.28.0</version>
                 <style>GOOGLE</style>
               </googleJavaFormat>
               <removeUnusedImports/>
@@ -328,11 +333,61 @@
           <artifactId>dependency-check-maven</artifactId>
           <version>${owasp.dependency.check.plugin.version}</version>
           <configuration>
+            <skip>${dependency-check.skip}</skip>
             <failBuildOnCVSS>9</failBuildOnCVSS>
+            <nvdApiKeyEnvironmentVariable>NVD_API_KEY</nvdApiKeyEnvironmentVariable>
+            <dataDirectory>${dependency-check.dataDirectory}</dataDirectory>
             <suppressionFiles>
-              <suppressionFile>${project.basedir}/../.owasp-suppressions.xml</suppressionFile>
+              <suppressionFile>${maven.multiModuleProjectDirectory}/.owasp-suppressions.xml</suppressionFile>
             </suppressionFiles>
           </configuration>
+          <executions>
+            <execution>
+              <id>owasp-check</id>
+              <phase>verify</phase>
+              <goals><goal>check</goal></goals>
+            </execution>
+          </executions>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-release-plugin</artifactId>
+          <version>${maven.release.plugin.version}</version>
+          <configuration>
+            <tagNameFormat>v@{project.version}</tagNameFormat>
+            <autoVersionSubmodules>true</autoVersionSubmodules>
+            <releaseProfiles>release</releaseProfiles>
+            <arguments>-Ddependency-check.skip=true</arguments>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.sonatype.central</groupId>
+          <artifactId>central-publishing-maven-plugin</artifactId>
+          <version>${central.publishing.plugin.version}</version>
+          <extensions>true</extensions>
+          <configuration>
+            <publishingServerId>central</publishingServerId>
+            <autoPublish>true</autoPublish>
+            <waitUntil>published</waitUntil>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-gpg-plugin</artifactId>
+          <version>${gpg.plugin.version}</version>
+          <configuration>
+            <gpgArguments>
+              <arg>--pinentry-mode</arg>
+              <arg>loopback</arg>
+            </gpgArguments>
+          </configuration>
+          <executions>
+            <execution>
+              <id>sign-artifacts</id>
+              <phase>verify</phase>
+              <goals><goal>sign</goal></goals>
+            </execution>
+          </executions>
         </plugin>
       </plugins>
     </pluginManagement>
@@ -354,44 +409,32 @@
         <groupId>com.github.spotbugs</groupId>
         <artifactId>spotbugs-maven-plugin</artifactId>
       </plugin>
+      <plugin>
+        <groupId>org.owasp</groupId>
+        <artifactId>dependency-check-maven</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-release-plugin</artifactId>
+      </plugin>
     </plugins>
   </build>
 
   <profiles>
 
-    <!-- CI profile: runs OWASP dependency-check on every CI build. -->
-    <profile>
-      <id>ci</id>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.owasp</groupId>
-            <artifactId>dependency-check-maven</artifactId>
-            <executions>
-              <execution>
-                <id>owasp-check</id>
-                <phase>verify</phase>
-                <goals><goal>check</goal></goals>
-              </execution>
-            </executions>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-
     <!-- Release profile: publishes to Maven Central via the Sonatype
-         Central Portal. Activated explicitly with -Prelease. Requires
-         CENTRAL_PORTAL_TOKEN and CENTRAL_PORTAL_TOKEN_PASSWORD environment
-         variables, and a GPG key for signing. -->
+         Central Portal. Activated by maven-release-plugin during
+         release:perform. Requires CENTRAL_USERNAME and CENTRAL_TOKEN
+         (or local ~/.m2/settings.xml server id central), and a GPG key. -->
     <profile>
       <id>release</id>
       <distributionManagement>
         <snapshotRepository>
-          <id>central-portal-snapshots</id>
+          <id>central</id>
           <url>https://central.sonatype.com/repository/maven-snapshots/</url>
         </snapshotRepository>
         <repository>
-          <id>central-portal-releases</id>
+          <id>central</id>
           <url>https://central.sonatype.com/repository/maven-releases/</url>
         </repository>
       </distributionManagement>
@@ -400,31 +443,10 @@
           <plugin>
             <groupId>org.sonatype.central</groupId>
             <artifactId>central-publishing-maven-plugin</artifactId>
-            <version>${central.publishing.plugin.version}</version>
-            <extensions>true</extensions>
-            <configuration>
-              <publishingServerId>central-portal</publishingServerId>
-              <autoPublish>true</autoPublish>
-              <waitUntil>published</waitUntil>
-            </configuration>
           </plugin>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-gpg-plugin</artifactId>
-            <version>${gpg.plugin.version}</version>
-            <executions>
-              <execution>
-                <id>sign-artifacts</id>
-                <phase>verify</phase>
-                <goals><goal>sign</goal></goals>
-                <configuration>
-                  <gpgArguments>
-                    <arg>--pinentry-mode</arg>
-                    <arg>loopback</arg>
-                  </gpgArguments>
-                </configuration>
-              </execution>
-            </executions>
           </plugin>
         </plugins>
       </build>

@@ -1,8 +1,9 @@
 # hrbac
 
-[![CI](https://github.com/wilddiary/hrbac/actions/workflows/ci.yml/badge.svg)](https://github.com/wilddiary/hrbac/actions/workflows/ci.yml)
-[![Release](https://github.com/wilddiary/hrbac/actions/workflows/release.yml/badge.svg)](https://github.com/wilddiary/hrbac/actions/workflows/release.yml)
-[![CodeQL](https://github.com/wilddiary/hrbac/actions/workflows/codeql.yml/badge.svg)](https://github.com/wilddiary/hrbac/actions/workflows/codeql.yml)
+[![Build](https://github.com/Wilddiary/hrbac/actions/workflows/maven-build.yml/badge.svg)](https://github.com/Wilddiary/hrbac/actions/workflows/maven-build.yml)
+[![Release](https://github.com/Wilddiary/hrbac/actions/workflows/maven-release.yml/badge.svg)](https://github.com/Wilddiary/hrbac/actions/workflows/maven-release.yml)
+[![Dependency check](https://github.com/Wilddiary/hrbac/actions/workflows/maven-dependency-check.yml/badge.svg)](https://github.com/Wilddiary/hrbac/actions/workflows/maven-dependency-check.yml)
+[![CodeQL](https://github.com/Wilddiary/hrbac/actions/workflows/codeql.yml/badge.svg)](https://github.com/Wilddiary/hrbac/actions/workflows/codeql.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/com.wilddiary.hrbac/hrbac-parent.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.wilddiary.hrbac/hrbac-parent)
 [![Sonatype Snapshots](https://img.shields.io/nexus/s/com.wilddiary.hrbac/hrbac-parent?server=https%3A%2F%2Fcentral.sonatype.com&label=Sonatype%20Snapshots)](https://central.sonatype.com/repository/maven-snapshots/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
@@ -115,58 +116,21 @@ SpotBugs, OWASP dependency check).
 ## Releasing
 
 Releases are published to [Sonatype Central Portal](https://central.sonatype.com/)
-and synced to Maven Central automatically.
+and synced to Maven Central automatically via GitHub Actions on push to `main`.
 
-### Prerequisites (one-time)
+See [RELEASING.md](RELEASING.md) for prerequisites, required secrets, and
+manual release steps.
 
-1. Create a Sonatype Central Portal account at <https://central.sonatype.com/>.
-2. Generate a portal token (Profile → Access Token).
-3. Add the following to `~/.m2/settings.xml`:
+### Required GitHub secrets
 
-```xml
-<settings>
-  <servers>
-    <server>
-      <id>central-portal</id>
-      <username>YOUR_PORTAL_USERNAME</username>
-      <password>YOUR_PORTAL_TOKEN</password>
-    </server>
-  </servers>
-</settings>
-```
-
-4. Configure a GPG key for artifact signing (Maven Central requires it).
-
-### Cutting a release
-
-```bash
-# 1. Set the release version (no -SNAPSHOT suffix)
-mvn -B -ntp versions:set -DnewVersion=0.1.0 -DgenerateBackupPoms=false
-
-# 2. Commit the version bump
-git commit -am "Release 0.1.0"
-
-# 3. Publish to Sonatype Central Portal
-mvn -B -ntp -Prelease clean deploy -DskipTests
-
-# 4. Tag the release
-git tag -s v0.1.0 -m "Release 0.1.0"
-git push origin v0.1.0
-
-# 5. Bump to next snapshot
-mvn -B -ntp versions:set -DnewVersion=0.2.0-SNAPSHOT -DgenerateBackupPoms=false
-git commit -am "Start 0.2.0-SNAPSHOT"
-git push
-```
-
-The `release` profile (defined in `pom.xml`) wires the
-`central-publishing-maven-plugin` and `maven-gpg-plugin` for signing.
-
-For GitHub Actions release, the `release.yml` workflow publishes on
-tag push. Required repository secrets: `CENTRAL_PORTAL_TOKEN`,
-`CENTRAL_PORTAL_TOKEN_PASSWORD`, `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`.
-
-See [RELEASING.md](RELEASING.md) for the full procedure.
+| Secret | Purpose |
+|---|---|
+| `GPG_PRIVATE_KEY` | GPG private key for signing artifacts |
+| `GPG_PASS_PHRASE` | GPG key passphrase |
+| `DEPLOY_PRIVATE_KEY` | SSH key to push release commits/tags |
+| `CENTRAL_USERNAME` | Sonatype Central Portal username |
+| `CENTRAL_TOKEN` | Sonatype Central Portal token |
+| `NVD_API_KEY` | NVD API key (weekly OWASP scan) |
 
 ## Security
 

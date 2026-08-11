@@ -29,6 +29,6 @@ jobs:
         with:
           languages: java
       - name: Build
-        run: mvn -B -ntp -DskipTests compile
+        run: ./mvnw -B -ntp -DskipTests -Dgpg.skip=true -Ddependency-check.skip=true verify
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@v3
