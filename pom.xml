@@ -76,7 +76,7 @@
     <spotless.plugin.version>2.46.1</spotless.plugin.version>
     <checkstyle.plugin.version>3.5.0</checkstyle.plugin.version>
     <checkstyle.version>10.17.6</checkstyle.version>
-    <spotbugs.plugin.version>4.9.8.0</spotbugs.plugin.version>
+    <spotbugs.plugin.version>4.10.3.0</spotbugs.plugin.version>
     <spotbugs.version>4.9.8</spotbugs.version>
     <owasp.dependency.check.plugin.version>10.0.4</owasp.dependency.check.plugin.version>
     <central.publishing.plugin.version>0.6.0</central.publishing.plugin.version>
