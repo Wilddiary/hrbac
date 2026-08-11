@@ -1,8 +1,8 @@
 package com.wilddiary.hrbac;
 
 /**
- * Optional metrics hook for the engine. Implementations are typically
- * backed by Micrometer; a no-op default is provided.
+ * Optional metrics hook for the engine. Implementations are typically backed by Micrometer; a no-op
+ * default is provided.
  *
  * @since 0.1.0
  */

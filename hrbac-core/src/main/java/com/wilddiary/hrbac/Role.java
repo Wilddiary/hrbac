@@ -1,9 +1,8 @@
 package com.wilddiary.hrbac;
 
 /**
- * A named bundle of permissions, optionally scoped to a scope id (e.g., an
- * organization or tenant). Roles inherit permissions from parent roles
- * transitively.
+ * A named bundle of permissions, optionally scoped to a scope id (e.g., an organization or tenant).
+ * Roles inherit permissions from parent roles transitively.
  *
  * @since 0.1.0
  */
@@ -24,8 +23,7 @@ public interface Role {
   String getCode();
 
   /**
-   * Optional scope id (e.g., an organization id). Roles with a null scope are
-   * global/system roles.
+   * Optional scope id (e.g., an organization id). Roles with a null scope are global/system roles.
    *
    * @return the scope id, or {@code Optional.empty()} for global roles
    */

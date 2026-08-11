@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.Optional;
 import java.util.Set;
+
 import org.junit.jupiter.api.Test;
 
 class DefaultAuthorizationEngineTest {
@@ -29,22 +30,19 @@ class DefaultAuthorizationEngineTest {
 
   @Test
   void shouldReturnTrueWhenPrincipalHoldsPermission() {
-    var engine =
-        new DefaultAuthorizationEngine(resolverReturning(Set.of("doc:read")));
+    var engine = new DefaultAuthorizationEngine(resolverReturning(Set.of("doc:read")));
     assertThat(engine.has(principal("u1"), "doc:read")).isTrue();
   }
 
   @Test
   void shouldReturnFalseWhenPrincipalDoesNotHoldPermission() {
-    var engine =
-        new DefaultAuthorizationEngine(resolverReturning(Set.of("doc:read")));
+    var engine = new DefaultAuthorizationEngine(resolverReturning(Set.of("doc:read")));
     assertThat(engine.has(principal("u1"), "doc:write")).isFalse();
   }
 
   @Test
   void shouldThrowWhenRequirePermissionNotHeld() {
-    var engine =
-        new DefaultAuthorizationEngine(resolverReturning(Set.of("doc:read")));
+    var engine = new DefaultAuthorizationEngine(resolverReturning(Set.of("doc:read")));
     assertThatThrownBy(() -> engine.require(principal("u1"), "doc:write"))
         .isInstanceOf(PermissionDeniedException.class)
         .hasMessageContaining("doc:write");
@@ -52,8 +50,7 @@ class DefaultAuthorizationEngineTest {
 
   @Test
   void shouldNotThrowWhenRequirePermissionHeld() {
-    var engine =
-        new DefaultAuthorizationEngine(resolverReturning(Set.of("doc:read")));
+    var engine = new DefaultAuthorizationEngine(resolverReturning(Set.of("doc:read")));
     engine.require(principal("u1"), "doc:read");
   }
 
@@ -81,7 +78,11 @@ class DefaultAuthorizationEngineTest {
     var cache = new InMemoryEffectivePermissionCache();
     var engine =
         new DefaultAuthorizationEngine(
-            resolver, cache, NoopHrbacMetrics.INSTANCE, NoopAuthorizationAuditSink.INSTANCE, java.time.Duration.ofMinutes(5));
+            resolver,
+            cache,
+            NoopHrbacMetrics.INSTANCE,
+            NoopAuthorizationAuditSink.INSTANCE,
+            java.time.Duration.ofMinutes(5));
 
     engine.has(principal("u1"), "doc:read");
     engine.has(principal("u1"), "doc:read");
@@ -96,7 +97,11 @@ class DefaultAuthorizationEngineTest {
     var cache = new InMemoryEffectivePermissionCache();
     var engine =
         new DefaultAuthorizationEngine(
-            resolver, cache, NoopHrbacMetrics.INSTANCE, NoopAuthorizationAuditSink.INSTANCE, java.time.Duration.ofMinutes(5));
+            resolver,
+            cache,
+            NoopHrbacMetrics.INSTANCE,
+            NoopAuthorizationAuditSink.INSTANCE,
+            java.time.Duration.ofMinutes(5));
 
     engine.has(principal("u1"), "doc:read");
     cache.invalidate("u1");
@@ -105,17 +110,22 @@ class DefaultAuthorizationEngineTest {
 
   @Test
   void shouldRecordAuditDecision() {
-    var audit = new AuthorizationAuditSink() {
-      AuthorizationDecision last;
+    var audit =
+        new AuthorizationAuditSink() {
+          AuthorizationDecision last;
 
-      @Override
-      public void record(AuthorizationDecision decision) {
-        last = decision;
-      }
-    };
+          @Override
+          public void record(AuthorizationDecision decision) {
+            last = decision;
+          }
+        };
     var engine =
         new DefaultAuthorizationEngine(
-            resolverReturning(Set.of("doc:read")), null, NoopHrbacMetrics.INSTANCE, audit, java.time.Duration.ZERO);
+            resolverReturning(Set.of("doc:read")),
+            null,
+            NoopHrbacMetrics.INSTANCE,
+            audit,
+            java.time.Duration.ZERO);
 
     engine.has(principal("u1"), "doc:read");
     assertThat(audit.last).isNotNull();
@@ -126,10 +136,8 @@ class DefaultAuthorizationEngineTest {
 
   @Test
   void shouldRejectNullArguments() {
-    var engine =
-        new DefaultAuthorizationEngine(resolverReturning(Set.of()));
-    assertThatThrownBy(() -> engine.has(null, "doc:read"))
-        .isInstanceOf(NullPointerException.class);
+    var engine = new DefaultAuthorizationEngine(resolverReturning(Set.of()));
+    assertThatThrownBy(() -> engine.has(null, "doc:read")).isInstanceOf(NullPointerException.class);
     assertThatThrownBy(() -> engine.has(principal("u1"), null))
         .isInstanceOf(NullPointerException.class);
   }

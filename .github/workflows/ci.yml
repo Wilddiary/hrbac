@@ -25,12 +25,19 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
-      - name: Build
-        run: mvn -B -ntp -DskipTests=false verify
+      - name: Build (with OWASP dependency-check via -Pci)
+        run: mvn -B -ntp -Pci verify
       - name: Upload surefire reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: surefire-reports-jdk-${{ matrix.java }}
           path: '**/target/surefire-reports/**'
+          if-no-files-found: ignore
+      - name: Upload OWASP reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owasp-reports-jdk-${{ matrix.java }}
+          path: '**/target/dependency-check-report.html'
           if-no-files-found: ignore

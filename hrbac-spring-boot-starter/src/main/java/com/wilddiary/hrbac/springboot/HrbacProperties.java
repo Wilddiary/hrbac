@@ -1,32 +1,29 @@
 package com.wilddiary.hrbac.springboot;
 
 import java.time.Duration;
+
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Configuration properties for the HRBAC Spring Boot starter. Bound to the
- * {@code hrbac.*} prefix.
+ * Configuration properties for the HRBAC Spring Boot starter. Bound to the {@code hrbac.*} prefix.
  *
  * @since 0.1.0
  */
 @ConfigurationProperties(prefix = "hrbac")
 public class HrbacProperties {
 
-  /**
-   * Effective-permission cache configuration.
-   */
+  /** Effective-permission cache configuration. */
   private Cache cache = new Cache();
 
   /**
-   * Whether to enable Micrometer-backed {@code HrbacMetrics}. Default
-   * {@code true} when a {@code MeterRegistry} is available.
+   * Whether to enable Micrometer-backed {@code HrbacMetrics}. Default {@code true} when a {@code
+   * MeterRegistry} is available.
    */
   private boolean metricsEnabled = true;
 
   /**
-   * Whether to record every authorization decision to the audit sink.
-   * Default {@code true} when an {@code AuthorizationAuditSink} bean is
-   * present.
+   * Whether to record every authorization decision to the audit sink. Default {@code true} when an
+   * {@code AuthorizationAuditSink} bean is present.
    */
   private boolean auditEnabled = true;
 
@@ -58,20 +55,18 @@ public class HrbacProperties {
   public static class Cache {
 
     /**
-     * Cache type. {@code none} disables caching, {@code memory} uses
-     * {@code InMemoryEffectivePermissionCache}, {@code redis} uses
-     * {@code RedisEffectivePermissionCache} (requires spring-data-redis).
+     * Cache type. {@code none} disables caching, {@code memory} uses {@code
+     * InMemoryEffectivePermissionCache}, {@code redis} uses {@code RedisEffectivePermissionCache}
+     * (requires spring-data-redis).
      */
     private CacheType type = CacheType.NONE;
 
-    /**
-     * TTL applied on cache puts.
-     */
+    /** TTL applied on cache puts. */
     private Duration ttl = Duration.ofMinutes(10);
 
     /**
-     * Whether to record cache hit/miss metrics. Only meaningful when
-     * {@link #metricsEnabled} is also true.
+     * Whether to record cache hit/miss metrics. Only meaningful when {@link #metricsEnabled} is
+     * also true.
      */
     private boolean metricsEnabled = true;
 

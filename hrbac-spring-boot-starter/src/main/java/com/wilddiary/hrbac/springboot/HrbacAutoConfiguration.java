@@ -1,9 +1,18 @@
 package com.wilddiary.hrbac.springboot;
 
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.core.StringRedisTemplate;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wilddiary.hrbac.AuthorizationAuditSink;
 import com.wilddiary.hrbac.AuthorizationEngine;
-import com.wilddiary.hrbac.AuthorizationDecision;
 import com.wilddiary.hrbac.DefaultAuthorizationEngine;
 import com.wilddiary.hrbac.EffectivePermissionCache;
 import com.wilddiary.hrbac.HrbacMetrics;
@@ -14,27 +23,18 @@ import com.wilddiary.hrbac.PermissionResolver;
 import com.wilddiary.hrbac.jpa.HrbacRoleRepository;
 import com.wilddiary.hrbac.jpa.JpaPermissionResolver;
 import com.wilddiary.hrbac.redis.RedisEffectivePermissionCache;
+
 import io.micrometer.core.instrument.MeterRegistry;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.data.redis.core.StringRedisTemplate;
 
 /**
- * Spring Boot auto-configuration for HRBAC. Wires the {@link AuthorizationEngine}
- * and its collaborators with {@code @ConditionalOnMissingBean} so consumers can
- * override any bean.
+ * Spring Boot auto-configuration for HRBAC. Wires the {@link AuthorizationEngine} and its
+ * collaborators with {@code @ConditionalOnMissingBean} so consumers can override any bean.
  *
- * <p>Cache type is selected by {@code hrbac.cache.type}: {@code none} (default),
- * {@code memory}, or {@code redis} (requires spring-data-redis on the classpath).
+ * <p>Cache type is selected by {@code hrbac.cache.type}: {@code none} (default), {@code memory}, or
+ * {@code redis} (requires spring-data-redis on the classpath).
  *
- * <p>The JPA {@link PermissionResolver} is registered when
- * {@link HrbacRoleRepository} is on the classpath. Consumers without JPA must
- * supply their own {@link PermissionResolver} bean.
+ * <p>The JPA {@link PermissionResolver} is registered when {@link HrbacRoleRepository} is on the
+ * classpath. Consumers without JPA must supply their own {@link PermissionResolver} bean.
  *
  * @since 0.1.0
  */
@@ -44,8 +44,8 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 public class HrbacAutoConfiguration {
 
   /**
-   * JPA-backed permission resolver. Active when the JPA adapter is on the
-   * classpath and no other {@link PermissionResolver} is registered.
+   * JPA-backed permission resolver. Active when the JPA adapter is on the classpath and no other
+   * {@link PermissionResolver} is registered.
    *
    * @param roleRepository the role repository
    * @return a JPA-backed resolver
@@ -58,8 +58,8 @@ public class HrbacAutoConfiguration {
   }
 
   /**
-   * In-memory cache. Active when {@code hrbac.cache.type=memory} and no
-   * other {@link EffectivePermissionCache} is registered.
+   * In-memory cache. Active when {@code hrbac.cache.type=memory} and no other {@link
+   * EffectivePermissionCache} is registered.
    *
    * @return an in-memory cache
    */
@@ -71,9 +71,8 @@ public class HrbacAutoConfiguration {
   }
 
   /**
-   * Redis cache. Active when {@code hrbac.cache.type=redis},
-   * {@link StringRedisTemplate} is on the classpath, and no other
-   * {@link EffectivePermissionCache} is registered.
+   * Redis cache. Active when {@code hrbac.cache.type=redis}, {@link StringRedisTemplate} is on the
+   * classpath, and no other {@link EffectivePermissionCache} is registered.
    *
    * @param redis Redis template
    * @param objectMapper Jackson mapper
@@ -89,23 +88,27 @@ public class HrbacAutoConfiguration {
   }
 
   /**
-   * Micrometer-backed metrics. Active when a {@link MeterRegistry} is
-   * available and {@code hrbac.metrics-enabled=true}.
+   * Micrometer-backed metrics. Active when a {@link MeterRegistry} is available and {@code
+   * hrbac.metrics-enabled=true}.
    *
    * @param meterRegistry Micrometer registry
    * @return a Micrometer-backed metrics adapter
    */
   @Bean
-  @ConditionalOnClass(MeterRegistry.class)
-  @ConditionalOnProperty(prefix = "hrbac", name = "metrics-enabled", havingValue = "true", matchIfMissing = true)
+  @ConditionalOnBean(MeterRegistry.class)
+  @ConditionalOnProperty(
+      prefix = "hrbac",
+      name = "metrics-enabled",
+      havingValue = "true",
+      matchIfMissing = true)
   @ConditionalOnMissingBean(HrbacMetrics.class)
   public HrbacMetrics micrometerHrbacMetrics(MeterRegistry meterRegistry) {
     return new MicrometerHrbacMetrics(meterRegistry);
   }
 
   /**
-   * Authorization engine. Wires the resolver, optional cache, metrics, and
-   * audit sink. Active when no other {@link AuthorizationEngine} is registered.
+   * Authorization engine. Wires the resolver, optional cache, metrics, and audit sink. Active when
+   * no other {@link AuthorizationEngine} is registered.
    *
    * @param resolver permission resolver
    * @param cacheProvider optional cache

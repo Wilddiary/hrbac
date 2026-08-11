@@ -1,15 +1,17 @@
 package com.wilddiary.hrbac.springboot;
 
+import java.util.concurrent.TimeUnit;
+
 import com.wilddiary.hrbac.AuthorizationDecision;
 import com.wilddiary.hrbac.HrbacMetrics;
+
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
-import java.util.concurrent.TimeUnit;
 
 /**
- * Micrometer-backed {@link HrbacMetrics}. Records cache hit/miss counters
- * and a resolution timer under the {@code hrbac.authz.*} meter names.
+ * Micrometer-backed {@link HrbacMetrics}. Records cache hit/miss counters and a resolution timer
+ * under the {@code hrbac.authz.*} meter names.
  *
  * @since 0.1.0
  */
@@ -62,8 +64,8 @@ public final class MicrometerHrbacMetrics implements HrbacMetrics {
   }
 
   /**
-   * Record an authorization denial. Only {@code 401} and {@code 403} are
-   * counted; other statuses are ignored.
+   * Record an authorization denial. Only {@code 401} and {@code 403} are counted; other statuses
+   * are ignored.
    *
    * @param httpStatus HTTP status code (401 or 403)
    * @param reason optional reason label
@@ -78,8 +80,8 @@ public final class MicrometerHrbacMetrics implements HrbacMetrics {
   }
 
   /**
-   * Record an authorization decision (positive or negative). Maps
-   * {@link AuthorizationDecision#granted()} false to a {@code 403} denial.
+   * Record an authorization decision (positive or negative). Maps {@link
+   * AuthorizationDecision#granted()} false to a {@code 403} denial.
    *
    * @param decision non-null decision
    */

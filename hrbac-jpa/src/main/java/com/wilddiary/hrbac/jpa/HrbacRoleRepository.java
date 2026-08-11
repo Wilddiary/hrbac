@@ -4,30 +4,30 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 /**
- * Spring Data JPA repository for {@link JpaRole}. Includes the recursive
- * CTE that resolves effective permissions for a principal, walking
- * {@code hrbac_role_parent} ancestors transitively.
+ * Spring Data JPA repository for {@link JpaRole}. Includes the recursive CTE that resolves
+ * effective permissions for a principal, walking {@code hrbac_role_parent} ancestors transitively.
  *
- * <p>The CTE is portable SQL that works on PostgreSQL 13+. Adopters on
- * other databases may need to override the query in a subclass.
+ * <p>The CTE is portable SQL that works on PostgreSQL 13+. Adopters on other databases may need to
+ * override the query in a subclass.
  *
  * @since 0.1.0
  */
 public interface HrbacRoleRepository extends JpaRepository<JpaRole, UUID> {
 
   /**
-   * Resolve the effective set of permission codes for a principal: direct
-   * {@code hrbac_principal_role} rows plus any {@code hrbac_role_parent}
-   * ancestors, unioned with their {@code hrbac_role_permission} grants.
+   * Resolve the effective set of permission codes for a principal: direct {@code
+   * hrbac_principal_role} rows plus any {@code hrbac_role_parent} ancestors, unioned with their
+   * {@code hrbac_role_permission} grants.
    *
-   * <p>This is the algorithm any HRBAC engine needs. It is the direct
-   * port of the Nexus {@code AccessRoleRepository.findEffectivePermissionCodesByUserId}
-   * recursive CTE, generalized to neutral table names.
+   * <p>This is the algorithm any HRBAC engine needs. It is the direct port of the Nexus {@code
+   * AccessRoleRepository.findEffectivePermissionCodesByUserId} recursive CTE, generalized to
+   * neutral table names.
    *
    * @param principalId the principal id
    * @return a non-null, possibly empty list of distinct permission codes
@@ -52,9 +52,8 @@ public interface HrbacRoleRepository extends JpaRepository<JpaRole, UUID> {
   List<String> findEffectivePermissionCodes(@Param("principalId") UUID principalId);
 
   /**
-   * Resolve the effective set of permission codes for a principal within
-   * a single scope. Roles whose scope id matches the given scope (or are
-   * global) are included.
+   * Resolve the effective set of permission codes for a principal within a single scope. Roles
+   * whose scope id matches the given scope (or are global) are included.
    *
    * @param principalId the principal id
    * @param scopeId the scope id
@@ -92,8 +91,7 @@ public interface HrbacRoleRepository extends JpaRepository<JpaRole, UUID> {
   Optional<JpaRole> findByCodeAndScopeId(String code, UUID scopeId);
 
   /**
-   * List all role codes for a principal (direct assignments only; no
-   * parent inheritance).
+   * List all role codes for a principal (direct assignments only; no parent inheritance).
    *
    * @param principalId the principal id
    * @return a non-null set of role codes

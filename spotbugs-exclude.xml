@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/3.0.0"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0 https://raw.githubusercontent.com/spotbugs/spotbugs/4.0.0/spotbugs/etc/findbugsfilter.xsd">
+
+  <!-- JPA entities use generated IDs and protected no-arg constructors for
+       Hibernate; these are intentional and not bugs. -->
+  <Match>
+    <Class name="com.wilddiary.hrbac.jpa.JpaRole"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,MS_SHOULD_BE_FINAL"/>
+  </Match>
+  <Match>
+    <Class name="com.wilddiary.hrbac.jpa.JpaPermission"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+  <Match>
+    <Class name="com.wilddiary.hrbac.jpa.JpaRoleParent"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+  <Match>
+    <Class name="com.wilddiary.hrbac.jpa.JpaRolePermission"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+  <Match>
+    <Class name="com.wilddiary.hrbac.jpa.JpaPrincipalRole"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+
+  <!-- Test code is exempt from exposure-to-rep concerns. -->
+  <Match>
+    <Class name="~.*Test.*"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+
+  <!-- Auto-configuration classes use ObjectProvider and conditional beans;
+       SpotBugs' EI_EXPOSE_REP on the engine factory is a false positive. -->
+  <Match>
+    <Class name="com.wilddiary.hrbac.springboot.HrbacAutoConfiguration"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+
+  <!-- @ConfigurationProperties classes use standard getter/setter patterns
+       that SpotBugs flags as EI_EXPOSE_REP/REP2. These are required by Spring
+       Boot binding and are not real vulnerabilities. -->
+  <Match>
+    <Class name="com.wilddiary.hrbac.springboot.HrbacProperties"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+
+  <!-- MicrometerHrbacMetrics stores a MeterRegistry reference via constructor
+       injection; standard Spring pattern, not a real exposure. -->
+  <Match>
+    <Class name="com.wilddiary.hrbac.springboot.MicrometerHrbacMetrics"/>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+</FindBugsFilter>

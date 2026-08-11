@@ -1,12 +1,12 @@
 package com.wilddiary.hrbac;
 
 /**
- * Optional second-layer authorization policy for resource-level checks
- * (e.g., "is this tenant in the principal's arc?").
+ * Optional second-layer authorization policy for resource-level checks (e.g., "is this tenant in
+ * the principal's arc?").
  *
- * <p>The {@link AuthorizationEngine} answers permission-level questions;
- * this policy answers resource-level questions. Compose them in the
- * consumer: {@code engine.has(p, "tenant:read") && policy.isAuthorized(p, tenant)}.
+ * <p>The {@link AuthorizationEngine} answers permission-level questions; this policy answers
+ * resource-level questions. Compose them in the consumer: {@code engine.has(p, "tenant:read") &&
+ * policy.isAuthorized(p, tenant)}.
  *
  * @param <T> the resource type
  * @since 0.1.0

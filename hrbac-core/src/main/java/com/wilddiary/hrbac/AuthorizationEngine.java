@@ -1,13 +1,11 @@
 package com.wilddiary.hrbac;
 
 /**
- * Authorization API on top of a {@link PermissionResolver}. The engine answers
- * {@code has(...)} questions and throws {@link PermissionDeniedException}
- * from {@code require(...} variants.
+ * Authorization API on top of a {@link PermissionResolver}. The engine answers {@code has(...)}
+ * questions and throws {@link PermissionDeniedException} from {@code require(...} variants.
  *
- * <p>Resource-level checks (e.g., "is this tenant in the principal's arc?")
- * are intentionally out of scope for the engine; compose with a
- * {@link ResourceAuthorizationPolicy} for those.
+ * <p>Resource-level checks (e.g., "is this tenant in the principal's arc?") are intentionally out
+ * of scope for the engine; compose with a {@link ResourceAuthorizationPolicy} for those.
  *
  * @since 0.1.0
  */
@@ -23,8 +21,8 @@ public interface AuthorizationEngine {
   boolean has(Principal principal, String permission);
 
   /**
-   * Throw {@link PermissionDeniedException} if the principal does not hold
-   * the permission in any scope.
+   * Throw {@link PermissionDeniedException} if the principal does not hold the permission in any
+   * scope.
    *
    * @param principal non-null principal
    * @param permission non-null permission code
@@ -43,8 +41,8 @@ public interface AuthorizationEngine {
   boolean hasInScope(Principal principal, String permission, Object scopeId);
 
   /**
-   * Throw {@link PermissionDeniedException} if the principal does not hold
-   * the permission within the scope.
+   * Throw {@link PermissionDeniedException} if the principal does not hold the permission within
+   * the scope.
    *
    * @param principal non-null principal
    * @param permission non-null permission code

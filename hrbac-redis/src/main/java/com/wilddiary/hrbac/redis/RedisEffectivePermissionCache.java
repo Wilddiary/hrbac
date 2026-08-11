@@ -1,21 +1,23 @@
 package com.wilddiary.hrbac.redis;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.wilddiary.hrbac.EffectivePermissionCache;
 import java.time.Duration;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+
 import org.springframework.data.redis.core.StringRedisTemplate;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wilddiary.hrbac.EffectivePermissionCache;
+
 /**
- * Redis-backed {@link EffectivePermissionCache}. Stores permission sets as
- * JSON under {@code hrbac:authz:effective:<principalId>} with a TTL.
+ * Redis-backed {@link EffectivePermissionCache}. Stores permission sets as JSON under {@code
+ * hrbac:authz:effective:<principalId>} with a TTL.
  *
- * <p>Cache failures (serialization, connection) are swallowed: the cache is
- * best-effort and the engine falls through to the resolver on a miss.
+ * <p>Cache failures (serialization, connection) are swallowed: the cache is best-effort and the
+ * engine falls through to the resolver on a miss.
  *
  * @since 0.1.0
  */
@@ -47,7 +49,8 @@ public final class RedisEffectivePermissionCache implements EffectivePermissionC
    * @param objectMapper non-null Jackson mapper
    * @param keyPrefix non-null key prefix; must end with a separator
    */
-  public RedisEffectivePermissionCache(StringRedisTemplate redis, ObjectMapper objectMapper, String keyPrefix) {
+  public RedisEffectivePermissionCache(
+      StringRedisTemplate redis, ObjectMapper objectMapper, String keyPrefix) {
     this.redis = Objects.requireNonNull(redis, "redis");
     this.objectMapper = Objects.requireNonNull(objectMapper, "objectMapper");
     this.keyPrefix = Objects.requireNonNull(keyPrefix, "keyPrefix");

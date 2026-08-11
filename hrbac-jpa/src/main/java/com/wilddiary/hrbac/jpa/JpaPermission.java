@@ -1,15 +1,15 @@
 package com.wilddiary.hrbac.jpa;
 
+import java.time.Instant;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import java.time.Instant;
 
 /**
- * JPA entity for the {@code hrbac_permission} catalog. Permissions are
- * immutable catalog rows; Flyway seeds them and consumers add new ones
- * via migrations.
+ * JPA entity for the {@code hrbac_permission} catalog. Permissions are immutable catalog rows;
+ * Flyway seeds them and consumers add new ones via migrations.
  *
  * @since 0.1.0
  */
@@ -39,8 +39,8 @@ public class JpaPermission {
   protected JpaPermission() {}
 
   /**
-   * Construct a catalog row. Flyway seeds rows independently of JPA; this
-   * constructor is for tests and programmatic use.
+   * Construct a catalog row. Flyway seeds rows independently of JPA; this constructor is for tests
+   * and programmatic use.
    *
    * @param code permission code
    * @param description human-readable description
@@ -50,7 +50,12 @@ public class JpaPermission {
    * @param createdAt creation timestamp
    */
   public JpaPermission(
-      String code, String description, String scope, String uiSurface, int displayOrder, Instant createdAt) {
+      String code,
+      String description,
+      String scope,
+      String uiSurface,
+      int displayOrder,
+      Instant createdAt) {
     this.code = code;
     this.description = description;
     this.scope = scope;

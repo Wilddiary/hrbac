@@ -15,9 +15,7 @@ import java.util.Optional;
 public record AuthorizationDecision(
     Object principalId, String permission, Optional<Object> scopeId, boolean granted) {
 
-  /**
-   * Compact constructor — normalizes and validates.
-   */
+  /** Compact constructor — normalizes and validates. */
   public AuthorizationDecision {
     Objects.requireNonNull(principalId, "principalId");
     Objects.requireNonNull(permission, "permission");

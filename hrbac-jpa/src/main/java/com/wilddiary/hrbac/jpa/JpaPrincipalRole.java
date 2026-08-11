@@ -1,19 +1,20 @@
 package com.wilddiary.hrbac.jpa;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.IdClass;
-import jakarta.persistence.Table;
 import java.io.Serializable;
 import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Table;
+
 /**
- * JPA entity for the {@code hrbac_principal_role} assignment table. A row
- * assigns a role to a principal. {@code principal_id} has no FK by default;
- * adopters add one pointing at their own principal table via migration.
+ * JPA entity for the {@code hrbac_principal_role} assignment table. A row assigns a role to a
+ * principal. {@code principal_id} has no FK by default; adopters add one pointing at their own
+ * principal table via migration.
  *
  * @since 0.1.0
  */

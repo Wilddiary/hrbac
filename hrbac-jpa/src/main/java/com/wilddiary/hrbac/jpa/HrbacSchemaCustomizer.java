@@ -1,18 +1,15 @@
 package com.wilddiary.hrbac.jpa;
 
 /**
- * SPI for customizing the neutral HRBAC schema names. Adopters who already
- * have a role/permission schema can implement this to map the resolver's
- * queries to their existing table and column names without modifying the
- * library.
+ * SPI for customizing the neutral HRBAC schema names. Adopters who already have a role/permission
+ * schema can implement this to map the resolver's queries to their existing table and column names
+ * without modifying the library.
  *
  * @since 0.1.0
  */
 public interface HrbacSchemaCustomizer {
 
-  /**
-   * Default customizer using the neutral {@code hrbac_*} table names.
-   */
+  /** Default customizer using the neutral {@code hrbac_*} table names. */
   HrbacSchemaCustomizer DEFAULT = new DefaultSchemaCustomizer();
 
   /**

@@ -7,10 +7,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * In-process {@link EffectivePermissionCache} for single-node and dev
- * deployments. Thread-safe via {@link ConcurrentHashMap}. TTL is not
- * enforced — entries live until explicitly invalidated or the process
- * exits.
+ * In-process {@link EffectivePermissionCache} for single-node and dev deployments. Thread-safe via
+ * {@link ConcurrentHashMap}. TTL is not enforced — entries live until explicitly invalidated or the
+ * process exits.
  *
  * @since 0.1.0
  */

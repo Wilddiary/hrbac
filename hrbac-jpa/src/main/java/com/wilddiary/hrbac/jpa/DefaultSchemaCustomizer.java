@@ -1,8 +1,8 @@
 package com.wilddiary.hrbac.jpa;
 
 /**
- * Default {@link HrbacSchemaCustomizer} using the neutral {@code hrbac_*}
- * table and column names from {@code V1__hrbac_schema.sql}.
+ * Default {@link HrbacSchemaCustomizer} using the neutral {@code hrbac_*} table and column names
+ * from {@code V1__hrbac_schema.sql}.
  *
  * @since 0.1.0
  */

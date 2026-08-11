@@ -1,16 +1,16 @@
 package com.wilddiary.hrbac.jpa;
 
+import java.time.Instant;
+import java.util.UUID;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import java.time.Instant;
-import java.util.UUID;
 
 /**
- * JPA entity for the {@code hrbac_role} table. A role is a named bundle of
- * permissions, optionally scoped to a scope id. Roles inherit permissions
- * from parent roles via {@link JpaRoleParent}.
+ * JPA entity for the {@code hrbac_role} table. A role is a named bundle of permissions, optionally
+ * scoped to a scope id. Roles inherit permissions from parent roles via {@link JpaRoleParent}.
  *
  * @since 0.1.0
  */
@@ -41,11 +41,17 @@ public class JpaRole {
   protected JpaRole() {}
 
   /**
-   * Construct a new role. Use {@link #createCustom(UUID, String, String, UUID)} or
-   * {@link #createSystem(UUID, String, String)} for production construction.
+   * Construct a new role. Use {@link #createCustom(UUID, String, String)} or {@link
+   * #createSystem(UUID, String, String)} for production construction.
    */
   public JpaRole(
-      UUID id, UUID scopeId, String code, String displayName, String origin, Instant createdAt, Instant updatedAt) {
+      UUID id,
+      UUID scopeId,
+      String code,
+      String displayName,
+      String origin,
+      Instant createdAt,
+      Instant updatedAt) {
     this.id = id;
     this.scopeId = scopeId;
     this.code = code;
@@ -55,17 +61,13 @@ public class JpaRole {
     this.updatedAt = updatedAt;
   }
 
-  /**
-   * Factory for a custom (org-scoped) role.
-   */
+  /** Factory for a custom (org-scoped) role. */
   public static JpaRole createCustom(UUID scopeId, String code, String displayName) {
     Instant now = Instant.now();
     return new JpaRole(UUID.randomUUID(), scopeId, code, displayName, "CUSTOM", now, now);
   }
 
-  /**
-   * Factory for a system (global) role.
-   */
+  /** Factory for a system (global) role. */
   public static JpaRole createSystem(UUID id, String code, String displayName) {
     Instant now = Instant.now();
     return new JpaRole(id, null, code, displayName, "SYSTEM", now, now);

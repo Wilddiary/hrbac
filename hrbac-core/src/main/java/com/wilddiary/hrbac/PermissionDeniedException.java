@@ -1,13 +1,12 @@
 package com.wilddiary.hrbac;
 
 /**
- * Thrown by {@link AuthorizationEngine#require(Principal, String)} and
- * {@link AuthorizationEngine#requireInScope(Principal, String, Object)} when
- * the principal does not hold the required permission.
+ * Thrown by {@link AuthorizationEngine#require(Principal, String)} and {@link
+ * AuthorizationEngine#requireInScope(Principal, String, Object)} when the principal does not hold
+ * the required permission.
  *
- * <p>Consumers typically map this to an HTTP 403 in web layers. The
- * permission code is included for diagnostics; do not echo it back to
- * untrusted callers without redaction.
+ * <p>Consumers typically map this to an HTTP 403 in web layers. The permission code is included for
+ * diagnostics; do not echo it back to untrusted callers without redaction.
  *
  * @since 0.1.0
  */
@@ -34,10 +33,7 @@ public class PermissionDeniedException extends RuntimeException {
    * @param scopeId optional scope id; null means "any scope"
    */
   public PermissionDeniedException(String permission, Object scopeId) {
-    super(
-        "Permission denied: "
-            + permission
-            + (scopeId == null ? "" : " in scope " + scopeId));
+    super("Permission denied: " + permission + (scopeId == null ? "" : " in scope " + scopeId));
     this.permission = permission;
     this.scopeId = scopeId;
   }
