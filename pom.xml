@@ -58,7 +58,7 @@
     <jakarta.annotation.version>2.1.1</jakarta.annotation.version>
     <jackson.version>2.17.2</jackson.version>
     <micrometer.version>1.13.4</micrometer.version>
-    <flyway.version>10.17.0</flyway.version>
+    <flyway.version>13.2.0</flyway.version>
 
     <junit.version>5.11.0</junit.version>
     <assertj.version>3.26.3</assertj.version>
