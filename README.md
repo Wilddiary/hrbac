@@ -7,7 +7,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/com.wilddiary.hrbac/hrbac-parent.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.wilddiary.hrbac/hrbac-parent)
 [![Sonatype Snapshots](https://img.shields.io/nexus/s/com.wilddiary.hrbac/hrbac-parent?server=https%3A%2F%2Fcentral.sonatype.com&label=Sonatype%20Snapshots)](https://central.sonatype.com/repository/maven-snapshots/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![Java](https://img.shields.io/badge/Java-21%2B-orange.svg)](https://openjdk.org/projects/jdk/21/)
+[![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://openjdk.org/projects/jdk/25/)
 
 > **Status: experimental** — APIs are not yet stable. Expect breaking changes until 1.0.
 
@@ -17,7 +17,7 @@ A generic, configurable, extensible **Hierarchical Role-Based Access Control
 Roles inherit permissions from parent roles transitively. Permission
 resolution is pluggable. Caching, metrics, and audit are SPI-based. The
 core module has zero Spring and zero JPA dependencies, so it can be used
-in any Java 21+ application.
+in any Java 25 application.
 
 ## Modules
 

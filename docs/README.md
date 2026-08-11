@@ -40,7 +40,7 @@ automatically has `read` and `write` because `MANAGER` inherits from
 ## Why this library?
 
 - **Framework-neutral core.** `hrbac-core` has zero Spring and zero JPA
-  dependencies. Use it in any Java 21+ application.
+  dependencies. Use it in any Java 25 application.
 - **Pluggable persistence.** Ship a JPA adapter with a neutral schema,
   or implement `PermissionResolver` against your existing schema.
 - **Pluggable cache.** In-memory for single-node, Redis for multi-node,

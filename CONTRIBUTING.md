@@ -5,7 +5,7 @@ and contributions — bug reports, fixes, features, docs — are welcome.
 
 ## Before you start
 
-- The project targets **Java 21** and **Maven 3.9+**.
+- The project targets **Java 25** and **Maven 3.9+**.
 - The core module (`hrbac-core`) must remain free of Spring, JPA, and any
   framework coupling. Architecture tests enforce this — do not weaken
   them to make a build pass.

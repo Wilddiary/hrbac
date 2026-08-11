@@ -24,7 +24,7 @@
 
 ## Java version
 
-Java 21 or later. The library uses `Set.copyOf`, `Optional.orElseGet`,
+Java 25 or later. The library uses `Set.copyOf`, `Optional.orElseGet`,
 records, and sealed interfaces where appropriate.
 
 ## Maven
