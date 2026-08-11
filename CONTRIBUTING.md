@@ -39,7 +39,7 @@ must be available.
 - [ ] `mvn -ntp verify` passes locally
 - [ ] New public API has JavaDoc
 - [ ] New behavior has unit tests
-- [ ] No new `hrbac-core` dependency on Spring/JPA/Nexus types
+- [ ] No new `hrbac-core` dependency on Spring/JPA types
 - [ ] Commit messages are clear and atomic
 - [ ] You have not committed secrets, keys, or credentials
 

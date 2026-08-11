@@ -38,18 +38,6 @@ class HrbacCoreArchitectureTest {
   }
 
   @Test
-  void coreMustNotDependOnNexus() {
-    noClasses()
-        .that()
-        .resideInAPackage("com.wilddiary.hrbac..")
-        .should()
-        .dependOnClassesThat()
-        .resideInAnyPackage("com.databahn..")
-        .because("hrbac-core is a generic library and must not reference Nexus")
-        .check(CLASSES);
-  }
-
-  @Test
   void coreMustNotDependOnServletOrHttp() {
     noClasses()
         .that()

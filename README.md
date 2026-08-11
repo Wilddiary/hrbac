@@ -27,6 +27,20 @@ in any Java 21+ application.
 | `hrbac-redis` | Redis-backed `EffectivePermissionCache` (Jackson serialization). |
 | `hrbac-spring-boot-starter` | Spring Boot 3.x auto-configuration wiring the engine, cache, metrics, and audit beans. |
 
+## Documentation
+
+Complete user documentation lives in [`docs/`](docs/README.md). Start there:
+
+- [01 — Getting started](docs/01-getting-started.md) — 5-minute quickstart
+- [02 — Core concepts](docs/02-core-concepts.md) — the mental model
+- [03 — Installation](docs/03-installation.md) — Maven/Gradle coordinates, module selection
+- [04 — Spring Boot starter](docs/04-spring-boot-starter.md) — auto-configuration
+- [05 — JPA adapter](docs/05-jpa-adapter.md) — schema, Flyway, customizer
+- [06 — Redis cache](docs/06-redis-cache.md) — multi-node cache
+- [07 — Adoption scenarios](docs/07-scenarios.md) — 10 worked examples
+- [08 — Observability](docs/08-observability.md) — metrics, audit, health
+- [09 — Advanced topics](docs/09-advanced-topics.md) — custom engines, scope filtering, performance
+
 ## Quickstart
 
 ### Maven
@@ -54,11 +68,9 @@ in any Java 21+ application.
 
 ```java
 PermissionResolver resolver = ...;              // your implementation
-EffectivePermissionCache cache = new InMemoryEffectivePermissionCache();
-AuthorizationEngine engine = new DefaultAuthorizationEngine(
-    resolver, cache, NoopHrbacMetrics.INSTANCE, NoopAuthorizationAuditSink.INSTANCE);
+AuthorizationEngine engine = new DefaultAuthorizationEngine(resolver);
 
-Principal principal = () /* your principal */ ;
+Principal principal = () -> "alice";
 engine.require(principal, "document:read");     // throws PermissionDeniedException
 boolean ok = engine.has(principal, "document:write");
 ```
@@ -84,8 +96,8 @@ boolean ok = engine.has(principal, "document:write");
 
 ## Schema (hrbac-jpa)
 
-The default schema is intentionally neutral — no MSSP, tenant, or
-organization concepts are baked in. Adopters supply their own principal
+The default schema is intentionally neutral — no tenant, organization, or
+domain-specific concepts are baked in. Adopters supply their own principal
 table; `hrbac_principal_role.principal_id` has no FK by default so it can
 reference any principal table.
 

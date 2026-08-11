@@ -25,9 +25,8 @@ public interface HrbacRoleRepository extends JpaRepository<JpaRole, UUID> {
    * hrbac_principal_role} rows plus any {@code hrbac_role_parent} ancestors, unioned with their
    * {@code hrbac_role_permission} grants.
    *
-   * <p>This is the algorithm any HRBAC engine needs. It is the direct port of the Nexus {@code
-   * AccessRoleRepository.findEffectivePermissionCodesByUserId} recursive CTE, generalized to
-   * neutral table names.
+   * <p>This is the algorithm any HRBAC engine needs: a portable recursive
+   * CTE that walks the role-parent graph and unions permissions.
    *
    * @param principalId the principal id
    * @return a non-null, possibly empty list of distinct permission codes

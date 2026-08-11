@@ -1,7 +1,8 @@
 -- Wild Diary HRBAC — neutral schema (V1).
--- Tables are intentionally free of MSSP/tenant/organization concepts.
--- principal_id has NO foreign key so adopters can wire their own principal
--- table via HrbacSchemaCustomizer or by adding a FK after migration.
+-- Tables are intentionally free of tenant, organization, or domain-specific
+-- concepts. principal_id has NO foreign key so adopters can wire their
+-- own principal table via HrbacSchemaCustomizer or by adding a FK
+-- after migration.
 
 CREATE TABLE hrbac_permission (
     code          VARCHAR(128) PRIMARY KEY,

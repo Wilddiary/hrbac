@@ -15,7 +15,7 @@ Why is this change needed? Link issues if any (`Closes #123`).
 - [ ] `mvn -ntp verify` passes locally
 - [ ] Public API changes have JavaDoc
 - [ ] New behavior has unit tests
-- [ ] No new `hrbac-core` dependency on Spring/JPA/Nexus types
+- [ ] No new `hrbac-core` dependency on Spring/JPA types
 - [ ] ArchUnit tests still pass
 - [ ] `Signed-off-by` present on commits
 - [ ] No secrets, keys, or credentials committed
